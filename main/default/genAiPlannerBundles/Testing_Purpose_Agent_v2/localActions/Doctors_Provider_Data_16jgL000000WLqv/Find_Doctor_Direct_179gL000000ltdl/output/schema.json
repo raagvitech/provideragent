@@ -1,0 +1,16 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "doctorData" : {
+      "title" : "doctorData",
+      "description" : "A structured list of doctors found. This data will be automatically displayed using the Doctor Search Results card.",
+      "lightning:type" : "c__findDoctorsLightningType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : true,
+      "copilotAction:isUsedByPlanner" : true,
+      "copilotAction:useHydratedPrompt" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

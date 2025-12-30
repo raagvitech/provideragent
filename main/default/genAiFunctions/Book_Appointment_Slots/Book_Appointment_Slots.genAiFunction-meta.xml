@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Use this action when a user wants to book an appointment. It returns a list of available time slots. You must display these slots to the user as selectable options so they can choose a preferred time.</description>
+    <developerName>Book_Appointment_Slots</developerName>
+    <invocationTarget>BookAppointmentController</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Book_Appointment_Slots</localDeveloperName>
+    <masterLabel>Book Appointment Slots</masterLabel>
+    <progressIndicatorMessage>Searching for Slots........</progressIndicatorMessage>
+</GenAiFunction>

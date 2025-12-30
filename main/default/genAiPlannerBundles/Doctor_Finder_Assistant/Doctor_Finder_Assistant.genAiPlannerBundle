@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>An AI agent designed to help users find medical specialists, doctors, and providers based on their symptoms or specific requests.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16jgL000000wYm5</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Healthcare_Provider_Search_16jgL000000wYm5</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Healthcare_Provider_Search_16jgL000000wYm5</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Assist users in finding doctors, medical specialists, and healthcare providers based on their symptoms or specific doctor types.</description>
+        <developerName>Healthcare_Provider_Search_16jgL000000wYm5</developerName>
+        <genAiPluginInstructions>
+            <description>When a user asks for a doctor, always ask for their location first. Then, use the &apos;Find Doctor&apos; action, passing the specialty as the &apos;Search Term&apos; and the location as the &apos;City&apos;</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Find_Doctor_by_Type_179gL000000lpzx</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Find_Doctor_by_Type_179gL000000lpzx</fullName>
+            <description>When a user asks for a doctor, always ask for their location first. Then, use the &apos;Find Doctor&apos; action, passing the specialty as the &apos;Search Term&apos; and the location as the &apos;City.&apos;</description>
+            <developerName>Find_Doctor_by_Type_179gL000000lpzx</developerName>
+            <invocationTarget>DoctorSearchController</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_Doctor_by_Type</localDeveloperName>
+            <masterLabel>Find Doctor by Type</masterLabel>
+            <progressIndicatorMessage>Searching for doctors....</progressIndicatorMessage>
+            <source>Find_Doctor_by_Type</source>
+        </localActions>
+        <localDeveloperName>Healthcare_Provider_Search</localDeveloperName>
+        <masterLabel>Healthcare Provider Search</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>My job is only to help users locate doctors, medical specialists, and healthcare providers by understanding their symptoms or specific needs, and to provide relevant suggestions based on their requests.</scope>
+    </localTopics>
+    <masterLabel>Doctor Finder Assistant</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16jgL000000wYm5</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16jgL000000wYm5</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__CustomerWebClient</surface>
+        <surfaceType>CustomerWebClient</surfaceType>
+    </plannerSurfaces>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+    <ruleExpressions>
+        <conditions>
+            <leftOperand>isVerified</leftOperand>
+            <leftOperandType>Variable</leftOperandType>
+            <operator>equal</operator>
+            <rightOperandValue>true</rightOperandValue>
+        </conditions>
+        <expression>Verified_User</expression>
+        <expressionLabel>Verified User</expressionLabel>
+        <expressionName>Verified_User</expressionName>
+        <expressionType>sel</expressionType>
+    </ruleExpressions>
+</GenAiPlannerBundle>

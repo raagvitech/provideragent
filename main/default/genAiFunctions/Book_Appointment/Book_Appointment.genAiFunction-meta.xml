@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Use this action ONLY when the user explicitly confirms they want to book a specific time slot. You must have the &apos;Doctor Name&apos; and the specific &apos;Appointment Time&apos;. Returns a confirmation message.</description>
+    <developerName>Book_Appointment</developerName>
+    <invocationTarget>DoctorBookingHandler</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Book_Appointment</localDeveloperName>
+    <masterLabel>Book Appointment</masterLabel>
+    <progressIndicatorMessage>Checking Availability....</progressIndicatorMessage>
+</GenAiFunction>

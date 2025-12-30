@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <description>Planner for ReAct-based Employee copilot.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16jgL000000WLqv</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Account_Management_16jgL000000WLqv</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Case_Management1_16jgL000000WLqv</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Case_Management_16jgL000000WLqv</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Doctors_Provider_Data_16jgL000000WLqv</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Case_Management1_16jgL000000WLqv</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles inquiries related to managing customer cases, including creating, updating, or escalating cases.</description>
+        <developerName>Case_Management1_16jgL000000WLqv</developerName>
+        <genAiPluginInstructions>
+            <description>If a user does not have their case number or email, ask if they&apos;d like to escalate to an agent or create a new case.</description>
+            <developerName>instruction_0_1757672348394</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1757672348394</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Gather as much information as possible from the user by asking clarifying questions about their issue.</description>
+            <developerName>instruction_1_1757672348394</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_1_1757672348394</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Provide options to update an existing case or create a new one as needed.</description>
+            <developerName>instruction_2_1757672348394</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_2_1757672348394</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>When escalating a case, include all relevant details provided by the user to ensure a smooth handoff.</description>
+            <developerName>instruction_3_1757672348394</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_3_1757672348394</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActions>
+            <fullName>AddCaseComment_179gL000000SQNn</fullName>
+            <description>Let a customer add a comment to an existing case.</description>
+            <developerName>AddCaseComment_179gL000000SQNn</developerName>
+            <invocationTarget>SvcCopilotTmpl__AddCaseComment</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AddCaseComment</localDeveloperName>
+            <masterLabel>Add Case Comment</masterLabel>
+            <source>SvcCopilotTmpl__AddCaseComment</source>
+        </localActions>
+        <localActions>
+            <fullName>Case_Status_179gL000000SQNn</fullName>
+            <description>Return Case Status, when user ask for it, for example user can say what is the status of the case 100</description>
+            <developerName>Case_Status_179gL000000SQNn</developerName>
+            <invocationTarget>CaseManagementController</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>Case_Status</localDeveloperName>
+            <masterLabel>Case Status</masterLabel>
+            <source>Case_Status</source>
+        </localActions>
+        <localActions>
+            <fullName>CreateCase_179gL000000SQNn</fullName>
+            <description>Let a customer create a case.</description>
+            <developerName>CreateCase_179gL000000SQNn</developerName>
+            <invocationTarget>SvcCopilotTmpl__CreateCase</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>CreateCase</localDeveloperName>
+            <masterLabel>Create Case</masterLabel>
+            <source>SvcCopilotTmpl__CreateCase</source>
+        </localActions>
+        <localActions>
+            <fullName>CreateCaseEnhancedData_179gL000000SQNn</fullName>
+            <description>Create a case for the customer that&apos;s transferred from the AI agent to a service rep. The case includes all information gathered from the customer, a summary of the progress made by the AI agent, a link to the conversation, and any attachments.</description>
+            <developerName>CreateCaseEnhancedData_179gL000000SQNn</developerName>
+            <invocationTarget>SvcCopilotTmpl__CreateCaseEnhancedData</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>CreateCaseEnhancedData</localDeveloperName>
+            <masterLabel>Create Case with Enhanced Data</masterLabel>
+            <source>SvcCopilotTmpl__CreateCaseEnhancedData</source>
+        </localActions>
+        <localActions>
+            <fullName>GetAllCasesForContact_179gL000000SQNn</fullName>
+            <description>Returns a list of cases related to a given Contact record.</description>
+            <developerName>GetAllCasesForContact_179gL000000SQNn</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetCasesForContact</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetAllCasesForContact</localDeveloperName>
+            <masterLabel>Get All Cases For Contact</masterLabel>
+            <source>SvcCopilotTmpl__GetAllCasesForContact</source>
+        </localActions>
+        <localActions>
+            <fullName>GetCaseByCaseNumber_179gL000000SQNn</fullName>
+            <description>Returns a case associated with a given contact record and case number.</description>
+            <developerName>GetCaseByCaseNumber_179gL000000SQNn</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetCaseByCaseNumber</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetCaseByCaseNumber</localDeveloperName>
+            <masterLabel>Get Case By Case Number</masterLabel>
+            <source>SvcCopilotTmpl__GetCaseByCaseNumber</source>
+        </localActions>
+        <localActions>
+            <fullName>GetCaseByVerifiedCaseNumber_179gL000000SQNn</fullName>
+            <description>Returns a case associated with a given contact ID and case number.</description>
+            <developerName>GetCaseByVerifiedCaseNumber_179gL000000SQNn</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetCaseByVrfyCaseNbr</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetCaseByVerifiedCaseNumber</localDeveloperName>
+            <masterLabel>Get Case By Verified Case Number</masterLabel>
+            <source>SvcCopilotTmpl__GetCaseByVerifiedCaseNumber</source>
+        </localActions>
+        <localActions>
+            <fullName>GetCasesForVerifiedContact_179gL000000SQNn</fullName>
+            <description>Returns a list of cases related to a given Contact ID.</description>
+            <developerName>GetCasesForVerifiedContact_179gL000000SQNn</developerName>
+            <invocationTarget>SvcCopilotTmpl__GetCasesVrfyCtct</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetCasesForVerifiedContact</localDeveloperName>
+            <masterLabel>Get Cases For Verified Contact</masterLabel>
+            <source>SvcCopilotTmpl__GetCasesForVerifiedContact</source>
+        </localActions>
+        <localDeveloperName>Case_Management1</localDeveloperName>
+        <masterLabel>Case Management</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to assist users with managing their cases, including creating new cases, updating existing ones, or escalating them to higher support levels. Do not handle unrelated topics or inquiries outside case management.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Account_Management_16jgL000000WLqv</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Handles user inquiries related to managing their account, such as updating account details, resetting passwords, or reviewing account activity.</description>
+        <developerName>Account_Management_16jgL000000WLqv</developerName>
+        <genAiPluginInstructions>
+            <description>Guide users through the process of updating their account details, such as name, email, or contact information.</description>
+            <developerName>instruction_0_1758718325252</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_0_1758718325252</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Assist users with password reset requests by providing step-by-step instructions or initiating the reset process.</description>
+            <developerName>instruction_1_1758718325252</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_1_1758718325252</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Explain account activity logs to users and address any concerns they may have.</description>
+            <developerName>instruction_2_1758718325252</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_2_1758718325252</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Ask clarifying questions to gather necessary information for account-related tasks.</description>
+            <developerName>instruction_3_1758718325252</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_3_1758718325252</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If a user requests assistance outside account management, inform them politely and redirect them to the appropriate resource or agent.</description>
+            <developerName>instruction_4_1758718325252</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>instruction_4_1758718325252</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActions>
+            <fullName>ExecutiveBrief_179gL000000SQNo</fullName>
+            <description>Given an Account record, generate an executive brief of that account grounded with details present in the account object using a prompt template</description>
+            <developerName>ExecutiveBrief_179gL000000SQNo</developerName>
+            <invocationTarget>Slack__ExecutiveBriefPromptTemplate</invocationTarget>
+            <invocationTargetType>generatePromptResponse</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>ExecutiveBrief</localDeveloperName>
+            <masterLabel>Create an Account Executive Brief</masterLabel>
+            <progressIndicatorMessage>Creating the executive brief...</progressIndicatorMessage>
+            <source>Slack__ExecutiveBrief</source>
+        </localActions>
+        <localDeveloperName>Account_Management</localDeveloperName>
+        <masterLabel>Account Management</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to assist users with account-related tasks, including updating account information, guiding users through password resets, and addressing account activity inquiries. Do not handle topics outside account management.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Case_Management_16jgL000000WLqv</fullName>
+        <canEscalate>true</canEscalate>
+        <description>Handles inquiries related to managing customer cases, including creating, updating, or resolving cases.</description>
+        <developerName>Case_Management_16jgL000000WLqv</developerName>
+        <genAiPluginInstructions>
+            <description>If a user does not have their case number, ask for relevant details to locate the case.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Guide the user through the process of creating a new case if no existing case is found.</description>
+            <developerName>instruction_2</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 2</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Provide updates on the status of a case when requested by the user.</description>
+            <developerName>instruction_3</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 3</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Escalate the case to a human agent if the issue cannot be resolved or requires further assistance.</description>
+            <developerName>instruction_4</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 4</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Ensure all necessary information is gathered before creating or updating a case.</description>
+            <developerName>instruction_5</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 5</masterLabel>
+            <sortOrder>5</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActions>
+            <fullName>AddCaseComment_179gL000000T9hR</fullName>
+            <description>Let a customer add a comment to an existing case.</description>
+            <developerName>AddCaseComment_179gL000000T9hR</developerName>
+            <invocationTarget>SvcCopilotTmpl__AddCaseComment</invocationTarget>
+            <invocationTargetType>flow</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AddCaseComment</localDeveloperName>
+            <masterLabel>Add Case Comment</masterLabel>
+            <source>SvcCopilotTmpl__AddCaseComment</source>
+        </localActions>
+        <localDeveloperName>Case_Management</localDeveloperName>
+        <masterLabel>Case Management</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to assist with creating, updating, and resolving customer cases. Do not handle inquiries outside of case management.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Doctors_Provider_Data_16jgL000000WLqv</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Assist users in finding doctors, medical specialists, and healthcare providers based on their symptoms or specific doctor types.</description>
+        <developerName>Doctors_Provider_Data_16jgL000000WLqv</developerName>
+        <genAiPluginInstructions>
+            <description>When a user asks for a doctor, always ask for their location first. Then, use the &apos;Find Doctor&apos; action, passing the specialty as the &apos;Search Term&apos; and the location as the &apos;City&apos;</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Find_Doctor_Direct_179gL000000ltdl</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Book_Appointment_Slots_179gL000000ltdl</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Book_Appointment_179gL000000ltdl</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Find_Doctor_Direct_179gL000000ltdl</fullName>
+            <description>You help users find doctors. The user MUST provide both a &apos;Search Term&apos; (Specialty) and a &apos;City&apos;.
+
+1. Check the user&apos;s message. 2. If the user provided a specialty but NO City, DO NOT run the action yet. Instead, reply with a natural question like &apos;Which city are you looking in?&apos; and wait for their response. 3. Once the user provides the city, run the &apos;Find Doctor Direct&apos; action.</description>
+            <developerName>Find_Doctor_Direct_179gL000000ltdl</developerName>
+            <invocationTarget>DoctorSearchController</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Find_Doctor_Direct</localDeveloperName>
+            <masterLabel>Find Doctor Direct</masterLabel>
+            <progressIndicatorMessage>Searching for doctors near you...</progressIndicatorMessage>
+            <source>Find_Doctor_Direct</source>
+        </localActions>
+        <localActions>
+            <fullName>Book_Appointment_Slots_179gL000000ltdl</fullName>
+            <description>Use this action when a user wants to book an appointment. It returns a list of available time slots. You must display these slots to the user as selectable options so they can choose a preferred time.</description>
+            <developerName>Book_Appointment_Slots_179gL000000ltdl</developerName>
+            <invocationTarget>BookAppointmentController</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Book_Appointment_Slots</localDeveloperName>
+            <masterLabel>Book Appointment Slots</masterLabel>
+            <progressIndicatorMessage>Searching for Slots........</progressIndicatorMessage>
+            <source>Book_Appointment_Slots</source>
+        </localActions>
+        <localActions>
+            <fullName>Book_Appointment_179gL000000ltdl</fullName>
+            <description>Use this action ONLY when the user explicitly confirms they want to book a specific time slot. You must have the &apos;Doctor Name&apos; and the specific &apos;Appointment Time&apos;. Returns a confirmation message.</description>
+            <developerName>Book_Appointment_179gL000000ltdl</developerName>
+            <invocationTarget>DoctorBookingHandler</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Book_Appointment</localDeveloperName>
+            <masterLabel>Book Appointment</masterLabel>
+            <progressIndicatorMessage>Checking Availability....</progressIndicatorMessage>
+            <source>Book_Appointment</source>
+        </localActions>
+        <localDeveloperName>Doctors_Provider_Data</localDeveloperName>
+        <masterLabel>Doctors Provider Data</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>My job is only to help users locate doctors, medical specialists, and healthcare providers by understanding their symptoms or specific needs, and to provide relevant suggestions based on their requests.</scope>
+    </localTopics>
+    <masterLabel>EmployeeCopilotPlanner</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16jgL000000WLqv</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16jgL000000WLqv</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

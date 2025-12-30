@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>You help users find doctors. The user MUST provide both a &apos;Search Term&apos; (Specialty) and a &apos;City&apos;.
+
+1. Check the user&apos;s message. 2. If the user provided a specialty but NO City, DO NOT run the action yet. Instead, reply with a natural question like &apos;Which city are you looking in?&apos; and wait for their response. 3. Once the user provides the city, run the &apos;Find Doctor Direct&apos; action.</description>
+    <developerName>Find_Doctor_Direct</developerName>
+    <invocationTarget>DoctorSearchController</invocationTarget>
+    <invocationTargetType>apex</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>Find_Doctor_Direct</localDeveloperName>
+    <masterLabel>Find Doctor Direct</masterLabel>
+    <progressIndicatorMessage>Searching for doctors near you...</progressIndicatorMessage>
+</GenAiFunction>

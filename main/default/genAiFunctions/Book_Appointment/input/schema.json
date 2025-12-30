@@ -1,0 +1,21 @@
+{
+  "required" : [ "appointmentTime", "doctorName" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "appointmentTime" : {
+      "title" : "Appointment Time",
+      "description" : "The exact date and time for the appointment. You MUST convert the user's selection into ISO 8601 format (e.g., '2025-12-21T13:00:00Z'). Do not pass the raw text string.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "doctorName" : {
+      "title" : "Doctor Name",
+      "description" : "Please give me the Doctor's Name.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

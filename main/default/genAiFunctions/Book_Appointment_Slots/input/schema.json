@@ -1,0 +1,14 @@
+{
+  "required" : [ "doctorName" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "doctorName" : {
+      "title" : "Required Doctor Name",
+      "description" : "The full name of the doctor provided by the user (e.g., 'Test Doctor 1', 'Dr Smith'). If the user did not give a name, ask for it.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

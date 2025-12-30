@@ -1,0 +1,21 @@
+{
+  "required" : [ "searchTerm" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "city" : {
+      "title" : "City",
+      "description" : "The city or location where the user is looking for a doctor. If the user does not provide a city, ask them for one.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    },
+    "searchTerm" : {
+      "title" : "Search Term",
+      "description" : "The type of doctor or medical specialty the user is looking for (e.g., 'Dentist', 'Heart Specialist', 'Dermatologist')",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
